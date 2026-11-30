@@ -56,7 +56,9 @@ jobs:
       - name: brew audit Wand
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-        run: brew audit --cask --online opencoven/tap/wand
+        run: |
+          brew trust --cask opencoven/tap/wand
+          brew audit --cask --online opencoven/tap/wand
 
   test:
     name: brew audit + install (${{ matrix.label }})
@@ -89,7 +91,9 @@ jobs:
       - name: brew audit
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-        run: brew audit --cask --online opencoven/tap/coven-cave
+        run: |
+          brew trust --cask opencoven/tap/coven-cave
+          brew audit --cask --online opencoven/tap/coven-cave
 
       - name: brew install smoke test
         run: |
@@ -112,7 +116,9 @@ jobs:
         if: hashFiles('Casks/psyche-build.rb') != ''
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-        run: brew audit --cask --online opencoven/tap/psyche-build
+        run: |
+          brew trust --cask opencoven/tap/psyche-build
+          brew audit --cask --online opencoven/tap/psyche-build
 
       - name: Install and launch Psyche Build
         if: hashFiles('Casks/psyche-build.rb') != ''

@@ -85,6 +85,7 @@ jobs:
           mkdir -p "$(dirname "$tapdir")"
           rm -rf "$tapdir"
           cp -R "$GITHUB_WORKSPACE" "$tapdir"
+          brew trust --cask opencoven/tap/coven-cave
           brew audit --cask --online opencoven/tap/coven-cave
 
       - name: Commit and push
