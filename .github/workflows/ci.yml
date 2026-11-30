@@ -100,7 +100,9 @@ jobs:
           set -euo pipefail
           brew install --cask opencoven/tap/coven-cave
           test -d /Applications/CovenCave.app
-          /Applications/CovenCave.app/Contents/MacOS/coven-cave --version 2>/dev/null || true
+          expected_version="$(awk -F'"' '/^  version /{print $2}' Casks/coven-cave.rb)"
+          installed_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/CovenCave.app/Contents/Info.plist)"
+          test "$installed_version" = "$expected_version"
           codesign --verify --deep --strict /Applications/CovenCave.app
           spctl --assess --type execute /Applications/CovenCave.app
 
