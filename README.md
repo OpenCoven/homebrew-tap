@@ -7,6 +7,7 @@ release is published and the generated Cask pull request is merged.
 ## Install CovenCave
 
 ```bash
+brew trust --cask opencoven/tap/coven-cave
 brew install --cask opencoven/tap/coven-cave
 ```
 
@@ -14,6 +15,7 @@ Or tap first, then install:
 
 ```bash
 brew tap opencoven/tap
+brew trust --cask opencoven/tap/coven-cave
 brew install --cask coven-cave
 ```
 

@@ -56,7 +56,9 @@ jobs:
       - name: brew audit Wand
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-        run: brew audit --cask --online opencoven/tap/wand
+        run: |
+          brew trust --cask opencoven/tap/wand
+          brew audit --cask --online opencoven/tap/wand
 
   test:
     name: brew audit + install (${{ matrix.label }})
@@ -89,14 +91,18 @@ jobs:
       - name: brew audit
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-        run: brew audit --cask --online opencoven/tap/coven-cave
+        run: |
+          brew trust --cask opencoven/tap/coven-cave
+          brew audit --cask --online opencoven/tap/coven-cave
 
       - name: brew install smoke test
         run: |
           set -euo pipefail
           brew install --cask opencoven/tap/coven-cave
           test -d /Applications/CovenCave.app
-          /Applications/CovenCave.app/Contents/MacOS/coven-cave --version 2>/dev/null || true
+          expected_version="$(awk -F'"' '/^  version /{print $2}' Casks/coven-cave.rb)"
+          installed_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/CovenCave.app/Contents/Info.plist)"
+          test "$installed_version" = "$expected_version"
           codesign --verify --deep --strict /Applications/CovenCave.app
           spctl --assess --type execute /Applications/CovenCave.app
 
@@ -112,7 +118,9 @@ jobs:
         if: hashFiles('Casks/psyche-build.rb') != ''
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-        run: brew audit --cask --online opencoven/tap/psyche-build
+        run: |
+          brew trust --cask opencoven/tap/psyche-build
+          brew audit --cask --online opencoven/tap/psyche-build
 
       - name: Install and launch Psyche Build
         if: hashFiles('Casks/psyche-build.rb') != ''
