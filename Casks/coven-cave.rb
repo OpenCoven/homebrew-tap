@@ -1,9 +1,9 @@
 cask "coven-cave" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.5.22"
-  sha256 arm:   "8d01951225c8cde0c38978e82ea2afcdc1ad145d91422cff53f30794a1d417b6",
-         intel: "4ca48154ffce58ffb6f1b4d89efa7500ddfe07c473d2b692e858c9d8f103f72c"
+  version "0.5.23"
+  sha256 arm:   "ef9aea50b7f3e6cec2198495bded883a1df13abb599fbd7021bac2b636fbdab0",
+         intel: "fdc4755c98a6617269c783ca2e954cb3f620113712e980a795dda3271fed775b"
 
   url "https://github.com/OpenCoven/coven-cave/releases/download/v#{version}/CovenCave-v#{version}-#{arch}.dmg"
   name "CovenCave"
