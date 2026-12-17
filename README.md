@@ -1,5 +1,7 @@
 # OpenCoven Homebrew Tap
 
+<img src="https://raw.githubusercontent.com/OpenCoven/.github/93d44fab673718401cf8374d1a579813c163db1b/profile/assets/readme-kit/reference.svg" width="100%" alt="" />
+
 Homebrew tap for [OpenCoven](https://github.com/OpenCoven) apps. It ships
 CovenCave and Wand today; Psyche Build becomes available after its public v0.0.1
 release is published and the generated Cask pull request is merged.
