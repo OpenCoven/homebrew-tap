@@ -81,7 +81,9 @@ jobs:
       - name: brew audit
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-        run: brew audit --cask --online opencoven/tap/psyche-build
+        run: |
+          brew trust --cask opencoven/tap/psyche-build
+          brew audit --cask --online opencoven/tap/psyche-build
 
       - name: Prepare bot branch
         id: change
