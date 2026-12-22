@@ -3,9 +3,9 @@
 cask "psyche-build" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.0.4"
-  sha256 arm:   "aa4669e68839ef0d301325632b2570343858af5a1d3fd271a11600b91273028a",
-         intel: "4e8e48faf56ac16351ac6b4fd5f445f5cfda0c57b06ef79a0873d389ce4c7f62"
+  version "0.0.5"
+  sha256 arm:   "66d37cd20de554e838c9d8ebaf4287cf234cb4797290575406a4f592203c194a",
+         intel: "4bda733af13cf9700179d89c99ec33a2a157130e3020eae0a12e09258b33ba7d"
 
   url "https://github.com/OpenCoven/psyche-build/releases/download/v#{version}/Psyche-Build-v#{version}-#{arch}.dmg"
   name "Psyche Build"
